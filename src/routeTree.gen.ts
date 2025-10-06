@@ -10,33 +10,54 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SubnetCalculatorIndexRouteImport } from './routes/subnet-calculator/index'
+import { Route as BandwidthCalculatorIndexRouteImport } from './routes/bandwidth-calculator/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubnetCalculatorIndexRoute = SubnetCalculatorIndexRouteImport.update({
+  id: '/subnet-calculator/',
+  path: '/subnet-calculator/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BandwidthCalculatorIndexRoute =
+  BandwidthCalculatorIndexRouteImport.update({
+    id: '/bandwidth-calculator/',
+    path: '/bandwidth-calculator/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bandwidth-calculator': typeof BandwidthCalculatorIndexRoute
+  '/subnet-calculator': typeof SubnetCalculatorIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bandwidth-calculator': typeof BandwidthCalculatorIndexRoute
+  '/subnet-calculator': typeof SubnetCalculatorIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bandwidth-calculator/': typeof BandwidthCalculatorIndexRoute
+  '/subnet-calculator/': typeof SubnetCalculatorIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/bandwidth-calculator' | '/subnet-calculator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/bandwidth-calculator' | '/subnet-calculator'
+  id: '__root__' | '/' | '/bandwidth-calculator/' | '/subnet-calculator/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BandwidthCalculatorIndexRoute: typeof BandwidthCalculatorIndexRoute
+  SubnetCalculatorIndexRoute: typeof SubnetCalculatorIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +69,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subnet-calculator/': {
+      id: '/subnet-calculator/'
+      path: '/subnet-calculator'
+      fullPath: '/subnet-calculator'
+      preLoaderRoute: typeof SubnetCalculatorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bandwidth-calculator/': {
+      id: '/bandwidth-calculator/'
+      path: '/bandwidth-calculator'
+      fullPath: '/bandwidth-calculator'
+      preLoaderRoute: typeof BandwidthCalculatorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BandwidthCalculatorIndexRoute: BandwidthCalculatorIndexRoute,
+  SubnetCalculatorIndexRoute: SubnetCalculatorIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
